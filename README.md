@@ -2,13 +2,13 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/plausible-web-analytics?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=plausible-web-analytics)
 
-[Plausible Analytics](https://plausible.io/) is a lightweight, open-source alternative to Google Analytics. It shows visitors, page views, sources, UTM campaigns, countries, devices, goals, funnels and custom events on one simple dashboard, without cookies and without collecting personal data. This template runs Plausible Community Edition 3.2.1 from the official image with ClickHouse for events and Postgres for accounts, and creates your admin account on the first boot.
+[Plausible Analytics](https://plausible.io/) is a lightweight, open-source alternative to Google Analytics. It shows visitors, page views, sources, UTM campaigns, countries, devices, goals, funnels and custom events on one simple dashboard, without cookies and without collecting personal data. This template runs Plausible Community Edition 3.2.2 from the official image with ClickHouse for events and Postgres for accounts, and creates your admin account on the first boot.
 
 ## About Hosting Plausible Analytics
 
 The stack is three services: Plausible, ClickHouse and Postgres.
 
-- **Upstream's images, pinned.** Plausible runs `ghcr.io/plausible/community-edition:v3.2.1`, and ClickHouse runs 24.12, the version Plausible CE ships with. Thin wrappers ([source](https://github.com/two-workspaces/plausible)) add a start script and config files; upgrading means bumping the tags.
+- **Upstream's images, pinned.** Plausible runs `ghcr.io/plausible/community-edition:v3.2.2`, and ClickHouse runs 24.12, the version Plausible CE ships with. Thin wrappers ([source](https://github.com/two-workspaces/plausible)) add a start script and config files; upgrading means bumping the tags.
 - **Admin on first boot.** Plausible normally gives the instance to whoever opens the registration page first. Here the admin is created from `ADMIN_USER_EMAIL` and the generated `ADMIN_USER_PWD` before the server starts, and registration is invite-only from the start.
 - **Migrations on every start.** The start script creates the databases if needed and runs Plausible's migrations, so upgrades migrate themselves.
 - **ClickHouse tuned for small instances.** Upstream's low-resource settings, logs to the console instead of files on disk, ClickHouse's own telemetry tables switched off, and transparent huge pages disabled for its allocator, which keeps idle memory flat on Railway.
